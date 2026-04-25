@@ -1,0 +1,53 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    int secretNum, guess, attempts = 0;
+    int health = 5; // You have 5 lives
+    int maxRange = 50;
+
+    // Seed the random number generator
+    srand(time(NULL));
+    secretNum = rand() % maxRange + 1;
+
+    printf("=========================================\n");
+    printf("     WELCOME TO THE NUMBER COMBAT!      \n");
+    printf("=========================================\n");
+    printf("I'm thinking of a number between 1 and %d.\n", maxRange);
+    printf("You have %d lives. Don't waste them!\n\n", health);
+
+    while (health > 0) {
+        printf("Lives: %d | Enter your guess: ", health);
+        
+        // Handle non-integer inputs gracefully
+        if (scanf("%d", &guess) != 1) {
+            printf("That's not even a number! You lose a life for lack of focus.\n");
+            health--;
+            while(getchar() != '\n'); // Clear buffer
+            continue;
+        }
+
+        attempts++;
+
+        if (guess == secretNum) {
+            printf("\nCRITICAL HIT! %d was the number!\n", secretNum);
+            printf("You won in %d attempts.\n", attempts);
+            return 0;
+        } else if (guess < secretNum) {
+            printf("Too LOW! The target is higher.\n");
+        } else {
+            printf("Too HIGH! The target is lower.\n");
+        }
+
+        health--;
+        if (health > 0) {
+            printf("The number strikes back! You lost 1 life.\n\n");
+        }
+    }
+
+    printf("\n--- GAME OVER ---\n");
+    printf("You ran out of health. The number was %d. Better luck next time!\n", secretNum);
+
+    return 0;
+}
